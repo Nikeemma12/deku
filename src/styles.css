@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-forest: var(--forest);
+  --color-emerald: var(--emerald);
+  --color-gold: var(--gold);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --forest: #0D3B2E;
+  --emerald: #2E8B57;
+  --gold: #F59E0B;
+
+  --background: #F8FAFC;
+  --foreground: #1E293B;
+  --card: #FFFFFF;
+  --card-foreground: #1E293B;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E293B;
+  --primary: #0D3B2E;
+  --primary-foreground: #F8FAFC;
+  --secondary: #2E8B57;
+  --secondary-foreground: #F8FAFC;
+  --muted: #EEF2F6;
+  --muted-foreground: #64748B;
+  --accent: #F59E0B;
+  --accent-foreground: #0D3B2E;
+  --destructive: #DC2626;
+  --destructive-foreground: #F8FAFC;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2E8B57;
+
+  --gradient-forest: linear-gradient(135deg, #0D3B2E 0%, #164e3d 55%, #2E8B57 100%);
+  --gradient-warm: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(46,139,87,0.15));
+  --shadow-editorial: 0 30px 60px -30px rgba(13, 59, 46, 0.35);
+  --shadow-card: 0 10px 30px -12px rgba(13, 59, 46, 0.18);
+}
+
+.dark {
+  --background: #071A15;
+  --foreground: #E7EEEA;
+  --card: #0D2A22;
+  --card-foreground: #E7EEEA;
+  --popover: #0D2A22;
+  --popover-foreground: #E7EEEA;
+  --primary: #2E8B57;
+  --primary-foreground: #F8FAFC;
+  --secondary: #164e3d;
+  --secondary-foreground: #F8FAFC;
+  --muted: #12332A;
+  --muted-foreground: #94A3B8;
+  --accent: #F59E0B;
+  --accent-foreground: #071A15;
+  --border: rgba(255,255,255,0.08);
+  --input: rgba(255,255,255,0.1);
+  --ring: #F59E0B;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility font-editorial { font-family: var(--font-serif); font-style: italic; }
+@utility bg-gradient-forest { background-image: var(--gradient-forest); }
+@utility bg-gradient-warm { background-image: var(--gradient-warm); }
+@utility shadow-editorial { box-shadow: var(--shadow-editorial); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.35; }
+  50% { transform: translateY(-30px) translateX(15px); opacity: 0.7; }
+}
+@utility animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--gold); }
+}
+@utility animate-caret { border-right: 3px solid var(--gold); animation: blink-caret 0.8s step-end infinite; }
